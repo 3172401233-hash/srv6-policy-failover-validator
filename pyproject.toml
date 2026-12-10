@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srv6-policy-failover-validator"
+version = "1.0.0"
+description = "Deterministic SRv6 generation-coherence validator for partition, SID reuse, binding replay and bounded-memory cutover."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+srv6-policy-validator = "srv6_generation_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["srv6_generation_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
